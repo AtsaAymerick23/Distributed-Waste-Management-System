@@ -74,7 +74,9 @@ Before the implementation is considered documented, verify this page against the
 
 ## Related
 
-- [Documentation contribution policy](../CONTRIBUTING-docs.md)
-- [Group 3 member assignments](../../GROUP-THREE-MEMBERS.md)
-- [Feature catalogue: Group 3 — Tenancy](../../SUB_MODULES.md#group-3--tenancy-3-features-9-modules)
-- [DWMS Objective 3](../../README.md#-project-objectives)
+- Documentation contribution policy: `docs/CONTRIBUTING-docs.md`.
+- Group 3 member assignments: `GROUP-THREE-MEMBERS.md` at the repository root.
+- Feature catalogue (Group 3 – Tenancy): `SUB_MODULES.md` at the repository root.
+- DWMS Objective 3: `README.md` at the repository root.
+
+These repository files are not part of the published MkDocs site, so they are named here without Markdown links. MkDocs strict mode only accepts links to pages included under `docs/`.
