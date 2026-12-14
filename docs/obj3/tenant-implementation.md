@@ -64,6 +64,8 @@ $env:MOCK_AUTH = 'true'
 pnpm dev
 ```
 
+To run the container lab from the repository root, set `MOCK_AUTH=true` in the shell and run `docker compose up --build gateway-tenant-lab`. The Compose health check calls `/healthz`.
+
 ```powershell
 Invoke-RestMethod -Method Post http://localhost:3000/tenants `
   -Headers @{ 'X-Mock-Subject'='lab-admin'; 'X-Mock-Role'='platform_admin' } `
