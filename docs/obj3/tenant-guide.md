@@ -1,6 +1,8 @@
 # Tenant CRUD guide (Feature 15)
 
-**Service:** API Gateway · **Owners (DOC):** Yann Aymerick and Tamasang Jesse-Francis · **IMP:** Yann Aymerick and Soufouo Tembe​​g Christian · **Status:** design draft, pending implementation and contract review
+**Service:** API Gateway · **Owners (DOC):** Yann Aymerick and Tamasang Jesse-Francis · **IMP:** Yann Aymerick and Soufouo Tembe​​g Christian · **Status:** isolated lab implemented; dependency integration and contract review pending
+
+The current Fastify lab, mock contract, and run instructions are documented in the [Tenant CRUD implementation reference](tenant-implementation.md). Its process-local storage and mock-header authentication are development-only.
 
 > This page documents the planned tenant-management capability. The repository currently assigns it to Feature 15 (`feat/obj3/tenant-crud`), dependent on Feature 12 (JWT login & refresh), for Week 3. Endpoint names, persistence, and exact authorization rules must be confirmed against the implementation before this page is marked stable.
 
