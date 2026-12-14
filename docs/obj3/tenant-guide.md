@@ -29,25 +29,30 @@ flowchart LR
 
 The exact storage owner and internal service boundary are implementation decisions. Services must not query another service's database directly; agree on the tenant context contract and propagation mechanism with service owners.
 
-## Implementation plan
+## Implementation plan: mock first, integrate later
 
-1. **Agree the contract:** confirm tenant fields, lifecycle, authorization matrix, error shape, and whether tenant CRUD is gateway-owned or delegated. Coordinate with JWT Feature 12 and Feature 16.
-2. **Implement tenant records and CRUD:** validate inputs, enforce uniqueness and lifecycle rules, and return a consistent response/error format. Avoid exposing internal fields.
-3. **Propagate trusted context:** establish how authenticated tenant context reaches downstream services, including asynchronous work where applicable.
-4. **Integrate and prove boundaries:** work with Feature 17 to exercise cross-tenant read/write attempts and verify denial; work with Feature 15 TEST on CRUD behavior.
-5. **Update this guide after implementation:** replace provisional details with the actual API, schema, configuration, commands, examples, and known gaps. Keep the docs and implementation contract in sync.
+Microservice work proceeds independently. The Tenant CRUD team is not expected to wait for JWT, RBAC, or other dependent services to be completed. Build a local lab and use controlled mocks to represent the contracts those services are expected to provide. Keep mock assumptions visible and replace or adapt them during integration.
+
+1. **Define working assumptions:** draft tenant fields, lifecycle, authorization expectations, error shape, and service boundary. Record open questions; do not block local progress on answers.
+2. **Build the lab:** implement Tenant CRUD against a local persistence setup and a mock of the JWT/authentication interface. Mock RBAC decisions or membership data at the boundary needed by the feature. Use fictional users and tenants.
+3. **Develop and verify independently:** exercise CRUD success and failure cases, validation, and authorization using deterministic mock responses. Keep mock contracts and setup instructions with the feature so the work is reproducible.
+4. **Share the proposed contract:** send the endpoint/payload, identity context, error, and authorization assumptions to the dependency teams for review while implementation continues.
+5. **Integrate when dependencies are ready:** connect to the actual JWT and RBAC interfaces, reconcile differences, remove test-only shortcuts, and run integration scenarios with the owning teams.
+6. **Prove tenant boundaries:** coordinate with Feature 17 and Feature 15 TEST on cross-tenant read/write attempts and expected denial. Update this guide after implementation with the actual API, schema, configuration, commands, examples, and remaining gaps.
+
+Mock-based checks provide fast feedback on Tenant CRUD behavior; they do not prove compatibility with real dependencies or tenant isolation across services. Those require integration and isolation checks once the relevant components are available.
 
 ## Coordination
 
 | Partner | We need from them | They should expect from Tenant CRUD |
 |---|---|---|
-| Feature 12 — JWT login & refresh | Token claims and authenticated user identity available to the gateway | Tenant operations depend on authenticated identity; report mismatches in claims/context early |
-| Feature 16 — RBAC & membership | Roles, membership model, permission matrix, and tenant-admin rules | Tenant CRUD exposes tenant lifecycle operations for their policy to authorize; we will share proposed fields and operations for review |
-| Feature 17 — tenant isolation proof | Required context/guard contract and cross-tenant attack cases | Stable tenant identifiers and documented request semantics to target; timely notice of contract changes |
-| Feature 15 TEST — tenant E2E | Acceptance cases, expected errors, and setup assumptions | Endpoint and payload contract, implementation changes, and reproducible local setup |
-| Other service teams | How they receive tenant context and scope owned resources | Early coordination on propagation; no assumption that tenant CRUD alone isolates their data |
+| Feature 12 — JWT login & refresh | Eventually, the real token claims and authenticated identity contract; until ready, Tenant CRUD uses a local auth mock | Proposed identity inputs and assumptions early, then compatibility findings during integration |
+| Feature 16 — RBAC & membership | Eventually, role/membership model and permission decisions; until ready, Tenant CRUD mocks the required authorization boundary | Proposed tenant fields, operations, and role assumptions for review; integration feedback when their interface is ready |
+| Feature 17 — tenant isolation proof | Cross-tenant attack cases and the guard/context contract as it develops; local tests can start with mock identities | Stable identifiers, proposed request semantics, and findings from CRUD integration |
+| Feature 15 TEST — tenant E2E | Acceptance scenarios and expected outcomes; tests can begin against the documented mock contract | Endpoint/payload proposal, mock setup, and changes as the contract is refined |
+| Other service teams | Their expected tenant-context input and ownership boundaries when available | Proposed propagation contract and later integration findings; no assumption that Tenant CRUD alone isolates their data |
 
-Share a short contract proposal before implementation locks endpoint or schema choices. Record unresolved decisions here or in the relevant ADR, rather than treating draft examples as shipped behavior.
+Share a short contract proposal early, but continue implementation against the local mock while review is pending. Record unresolved decisions here or in the relevant ADR; label mock behavior clearly so it is not mistaken for a shipped dependency contract.
 
 ## Security and behavior checklist
 
